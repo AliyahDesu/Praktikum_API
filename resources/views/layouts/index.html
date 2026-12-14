@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Web Keren</title>
+    <style>
+        /* Reset dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* LATAR BELAKANG UTAMA HITAM PEKAT */
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header / Navigasi */
+        header {
+            background-color: #1a1a1a;
+            border-bottom: 3px solid #4A943E;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-size: 24px;
+        }
+
+        header h1 span {
+            color: #4A943E;
+        }
+
+        header nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        header nav a:hover {
+            color: #4A943E;
+        }
+
+        /* Konten Utama */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* HERO BOX SEKARANG BERWARNA HIJAU (#4A943E) */
+        .hero-section {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #4A943E;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Campuran warna teks di dalam box hijau */
+        .hero-section h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #ffffff; /* Judul utama PUTIH murni */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .hero-section p {
+            color: #121212; /* Deskripsi HITAM pekat agar kontras dan terbaca jelas */
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tombol di dalam box hijau diubah jadi hitam/putih agar kontras */
+        .btn-primary {
+            display: inline-block;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #000000;
+            transform: translateY(-2px);
+        }
+
+        /* KARTU FITUR BERWARNA HIJAU (#4A943E) */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #4A943E;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 148, 62, 0.4);
+        }
+
+        /* Campuran warna teks di dalam kartu */
+        .card h3 {
+            color: #ffffff; /* Judul kartu PUTIH murni */
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #121212; /* Isi teks kartu HITAM pekat agar tajam dan terbaca */
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #0a0a0a;
+            color: #666666;
+            margin-top: 60px;
+            font-size: 14px;
+            border-top: 1px solid #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <h1>HAI <span>JANTOK</span></h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Events</a>
+            <a href="#">About</a>
+        </nav>
+    </header>
+
+    <!-- Konten -->
+    <div class="container">
+        <div class="hero-section">
+            <h2>Selamat Datang di Laravel Project</h2>
+            <p>Temukan berbagai kegiatan menarik di sini. Daftarkan event Anda, atur kuota dengan mudah, dan pantau semua jadwal secara instan dalam satu platform terintegrasi.</p>
+            <a href="#" class="btn-primary">Mulai Sekarang</a>
+        </div>
+
+        <div class="features">
+            <div class="card">
+                <h3>Event Index</h3>
+                <p>Melihat semua daftar event aktif yang tersedia di dalam sistem manajemen rute Laravel Anda.</p>
+            </div>
+            <div class="card">
+                <h3>Create Event</h3>
+                <p>Formulir khusus untuk menambahkan event baru secara instan ke dalam database.</p>
+            </div>
+            <div class="card">
+                <h3>Quota & Limits</h3>
+                <p>Mengatur batasan kuota untuk setiap ID event agar kapasitas tetap terjaga dengan aman.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 Web Belajar Laravel. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
