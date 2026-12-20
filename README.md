@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# REST API Katalog Kue (Laravel Sanctum)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek ini adalah implementasi REST API menggunakan Laravel dan autentikasi Laravel Sanctum untuk studi kasus **Katalog Kue**.
 
-## About Laravel
+**Identitas Mahasiswa:**
+- **Nama:** Fiijannatin Aliyah
+- **NPM:** 011240005
+- **Studi Kasus:** Katalog Kue (`name`, `flavor`, `price`)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🛠️ Cara Instalasi & Menjalankan Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Clone repository ini:**
+   ```bash
+   git clone https://github.com
+   cd Praktikum_API
+   ```
+2. **Install dependencies:**
+   ```bash
+   composer install
+   ```
+3. **Konfigurasi Environment:**
+   Salin file `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi database (`DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`).
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. **Jalankan Migrasi & Seeder (Minimal 5 data kue):**
+   ```bash
+   php artisan migrate --seed
+   ```
+5. **Jalankan Server Lokal:**
+   ```bash
+   php artisan serve
+   ```
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📌 Daftar Endpoint API
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### A. Autentikasi (Sanctum)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Method | Endpoint | Hak Akses | Deskripsi | Body / Header |
+| :--- | :--- | :--- | :--- | :--- |
+| `POST` | `/api/register` | Public | Registrasi akun user baru | JSON: `name`, `email`, `password`, `password_confirmation` |
+| `POST` | `/api/login` | Public | Login & mendapatkan Bearer Token | JSON: `email`, `password` |
+| `GET` | `/api/profile` | Protected | Melihat profil user yang sedang login | Header: `Authorization: Bearer {token}` |
+| `POST` | `/api/logout` | Protected | Logout & menghapus akses token aktif | Header: `Authorization: Bearer {token}` |
 
-## Agentic Development
+### B. Resource Katalog Kue (`/api/cakes`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Method | Endpoint | Hak Akses | Deskripsi | Body / Header |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/cakes` | Public | Menampilkan seluruh daftar kue | - |
+| `GET` | `/api/cakes/{id}` | Public | Menampilkan detail satu kue berdasarkan ID | - |
+| `POST` | `/api/cakes` | Protected | Menambahkan data kue baru | Header: `Bearer {token}` <br> JSON: `name`, `flavor`, `price` |
+| `PUT` | `/api/cakes/{id}` | Protected | Memperbarui seluruh data kue | Header: `Bearer {token}` <br> JSON: `name`, `flavor`, `price` |
+| `PATCH` | `/api/cakes/{id}` | Protected | Memperbarui sebagian data kue | Header: `Bearer {token}` <br> JSON: `name` / `flavor` / `price` |
+| `DELETE` | `/api/cakes/{id}` | Protected | Menghapus data kue berdasarkan ID | Header: `Bearer {token}` |
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
-```
+## ✅ Hasil Pengujian Wajib (18 Skenario)
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Dokumentasi bukti screenshot seluruh pengujian tersedia di folder `screenshots/` dan file koleksi tersedia pada file `.postman_collection.json` di repository ini.
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| No. | Skenario Pengujian | Endpoint | Expected Status | Hasil |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | Registrasi berhasil | `POST /api/register` | `201` | ✅ Sesuai |
+| 2 | Registrasi email duplikat | `POST /api/register` | `422` | ✅ Sesuai |
+| 3 | Login berhasil | `POST /api/login` | `200` | ✅ Sesuai |
+| 4 | Login dengan password salah | `POST /api/login` | `401` | ✅ Sesuai |
+| 5 | Menampilkan seluruh data | `GET /api/cakes` | `200` | ✅ Sesuai |
+| 6 | Menampilkan detail data | `GET /api/cakes/{id}` | `200` | ✅ Sesuai |
+| 7 | Menambahkan data tanpa token | `POST /api/cakes` | `401` | ✅ Sesuai |
+| 8 | Menambahkan data dengan token | `POST /api/cakes` | `201` | ✅ Sesuai |
+| 9 | Menambahkan data tidak valid dengan token | `POST /api/cakes` | `422` | ✅ Sesuai |
+| 10 | Memperbarui seluruh data dengan token | `PUT /api/cakes/{id}` | `200` | ✅ Sesuai |
+| 11 | Memperbarui sebagian data dengan token | `PATCH /api/cakes/{id}` | `200` | ✅ Sesuai |
+| 12 | Mengakses ID yang tidak tersedia | `GET /api/cakes/999` | `404` | ✅ Sesuai |
+| 13 | Menghapus data dengan token | `DELETE /api/cakes/{id}` | `204` | ✅ Sesuai |
+| 14 | Mengakses data yang telah dihapus | `GET /api/cakes/{id}` | `404` | ✅ Sesuai |
+| 15 | Mengakses profile dengan token valid | `GET /api/profile` | `200` | ✅ Sesuai |
+| 16 | Mengakses profile dengan token palsu | `GET /api/profile` | `401` | ✅ Sesuai |
+| 17 | Logout | `POST /api/logout` | `200` | ✅ Sesuai |
+| 18 | Mengakses profile menggunakan token setelah logout | `GET /api/profile` | `401` | ✅ Sesuai |
